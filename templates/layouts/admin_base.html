@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block layout %}
+<div class="admin-shell">
+  <!-- Desktop Sidebar -->
+  <aside class="admin-sidebar d-none d-lg-flex">
+    <a href="{% url 'core:dashboard' %}" class="admin-brand">
+      <span class="admin-brand-icon"><i class="bi bi-mortarboard-fill"></i></span>
+      <span>Schoooli</span>
+    </a>
+
+    <nav class="flex-grow-1">
+      <a href="{% url 'core:dashboard' %}"
+         class="admin-nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+        <i class="bi bi-grid-1x2-fill"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="{% url 'admission_app:manage' %}"
+         class="admin-nav-link {% if request.resolver_match.url_name == 'manage' %}active{% endif %}">
+        <i class="bi bi-person-lines-fill"></i>
+        <span>Admissions</span>
+      </a>
+      <a href="{% url 'admission_app:apply' %}"
+         class="admin-nav-link {% if request.resolver_match.url_name == 'apply' %}active{% endif %}">
+        <i class="bi bi-ui-checks-grid"></i>
+        <span>Application Form</span>
+      </a>
+      <a href="{% url 'core:home' %}" class="admin-nav-link">
+        <i class="bi bi-globe2"></i>
+        <span>Public Portal</span>
+      </a>
+      <a href="/admin/" class="admin-nav-link">
+        <i class="bi bi-shield-lock"></i>
+        <span>Django Admin</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-promo-card">
+      <div class="fs-4 mb-1"><i class="bi bi-rocket-takeoff-fill"></i></div>
+      <div class="fw-bold small mb-1">Admissions 2026/27</div>
+      <div class="opacity-75 mb-3" style="font-size: 0.78rem;">
+        HTMX-powered review &amp; one-click enrollment.
+      </div>
+      <a href="{% url 'admission_app:apply' %}" class="btn btn-light btn-sm fw-semibold rounded-pill px-3 text-dark">
+        New Applicant
+      </a>
+    </div>
+  </aside>
+
+  <!-- Mobile Offcanvas Sidebar -->
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileSidebar">
+    <div class="offcanvas-header">
+      <a href="{% url 'core:dashboard' %}" class="admin-brand p-0">
+        <span class="admin-brand-icon"><i class="bi bi-mortarboard-fill"></i></span>
+        <span>Schoooli</span>
+      </a>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <a href="{% url 'core:dashboard' %}" class="admin-nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+        <i class="bi bi-grid-1x2-fill"></i><span>Dashboard</span>
+      </a>
+      <a href="{% url 'admission_app:manage' %}" class="admin-nav-link {% if request.resolver_match.url_name == 'manage' %}active{% endif %}">
+        <i class="bi bi-person-lines-fill"></i><span>Admissions</span>
+      </a>
+      <a href="{% url 'admission_app:apply' %}" class="admin-nav-link {% if request.resolver_match.url_name == 'apply' %}active{% endif %}">
+        <i class="bi bi-ui-checks-grid"></i><span>Application Form</span>
+      </a>
+      <a href="{% url 'core:home' %}" class="admin-nav-link">
+        <i class="bi bi-globe2"></i><span>Public Portal</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div class="d-flex align-items-center gap-2 flex-grow-1">
+        <button class="btn btn-light d-lg-none rounded-3 border" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
+          <i class="bi bi-list fs-5"></i>
+        </button>
+        <div class="admin-search-box">
+          <i class="bi bi-search text-muted"></i>
+          <input type="text" placeholder="Search applicants, IDs, or grades..." aria-label="Search">
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <button type="button"
+                class="admin-icon-btn"
+                title="Test HTMX Loader &amp; Toast"
+                hx-get="{% url 'core:toast_ping' %}"
+                hx-target="#htmx-status-pill"
+                hx-swap="innerHTML">
+          <i class="bi bi-bell"></i>
+        </button>
+        <a href="{% url 'core:home' %}" class="admin-icon-btn" title="View Public Site">
+          <i class="bi bi-box-arrow-up-right"></i>
+        </a>
+        <div class="d-flex align-items-center gap-2 bg-white border rounded-pill py-1 ps-1 pe-3 ms-1" style="border-color: var(--admin-border) !important;">
+          <span class="rounded-circle d-inline-flex align-items-center justify-content-center fw-bold text-white"
+                style="width: 34px; height: 34px; background: var(--admin-primary); font-size: 0.85rem;">
+            {% if request.user.is_authenticated %}{{ request.user.username|slice:":2"|upper }}{% else %}AD{% endif %}
+          </span>
+          <div class="lh-1 d-none sm-block d-sm-block">
+            <div class="fw-semibold" style="font-size: 0.82rem;">
+              {% if request.user.is_authenticated %}{{ request.user.username }}{% else %}Admin Staff{% endif %}
+            </div>
+            <small class="text-muted" style="font-size: 0.72rem;">Admissions Office</small>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      {% block admin_content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% endblock %}

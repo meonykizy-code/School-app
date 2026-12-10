@@ -1,0 +1,333 @@
+:root {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Admin Dashboard Palette (Schoooli-inspired) */
+  --admin-bg: #F6F7FB;
+  --admin-surface: #FFFFFF;
+  --admin-border: #ECEEF5;
+  --admin-primary: #7C3AED;
+  --admin-primary-hover: #6D28D9;
+  --admin-primary-soft: #F3EEFF;
+  --admin-text: #1E293B;
+  --admin-muted: #64748B;
+
+  /* Pastel KPI Cards */
+  --kpi-lavender: #F3EEFF;
+  --kpi-sky: #EBF5FF;
+  --kpi-peach: #FFF4EB;
+  --kpi-mint: #ECFDF5;
+
+  /* Public Portal Palette (SchulFlow-inspired) */
+  --pub-gold: #FFC928;
+  --pub-gold-hover: #F0B70A;
+  --pub-navy: #0F172A;
+  --pub-cream: #FFFDF5;
+  --pub-cream-alt: #FEF9E7;
+
+  --card-radius: 16px;
+  --card-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--admin-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Global HTMX Top-Bar Loader */
+#htmx-top-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--admin-primary), var(--pub-gold), #06B6D4);
+  z-index: 2050;
+  opacity: 0;
+  transition: width 0.25s ease, opacity 0.2s ease;
+  pointer-events: none;
+}
+
+#htmx-top-loader.is-active {
+  opacity: 1;
+  width: 85%;
+  animation: htmx-indeterminate 1.4s ease-in-out infinite;
+}
+
+#htmx-top-loader.is-done {
+  opacity: 1;
+  width: 100%;
+  transition: width 0.15s ease, opacity 0.3s ease 0.15s;
+}
+
+@keyframes htmx-indeterminate {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* =========================================================
+   Admin Layout (Schoooli-inspired)
+   ========================================================= */
+.admin-shell {
+  min-height: 100vh;
+  background-color: var(--admin-bg);
+  display: flex;
+}
+
+.admin-sidebar {
+  width: 256px;
+  background: var(--admin-surface);
+  border-right: 1px solid var(--admin-border);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 1020;
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0 0.75rem 1.5rem;
+  text-decoration: none;
+  color: var(--admin-text);
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.admin-brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--admin-primary-soft);
+  color: var(--admin-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.95rem;
+  border-radius: 12px;
+  color: var(--admin-muted);
+  font-weight: 500;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  margin-bottom: 0.25rem;
+}
+
+.admin-nav-link i {
+  font-size: 1.05rem;
+}
+
+.admin-nav-link:hover {
+  background-color: #F8FAFC;
+  color: var(--admin-text);
+}
+
+.admin-nav-link.active {
+  background-color: var(--admin-primary-soft);
+  color: var(--admin-primary);
+  font-weight: 600;
+}
+
+.sidebar-promo-card {
+  margin-top: auto;
+  background: linear-gradient(135deg, #7C3AED 0%, #5B21B6 100%);
+  color: #fff;
+  border-radius: 16px;
+  padding: 1.25rem 1rem;
+  text-align: center;
+}
+
+.admin-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-topbar {
+  background: transparent;
+  padding: 1.15rem 1.75rem 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.admin-search-box {
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: 12px;
+  padding: 0.45rem 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 360px;
+}
+
+.admin-search-box input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-size: 0.9rem;
+  color: var(--admin-text);
+}
+
+.admin-icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--admin-muted);
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.admin-icon-btn:hover {
+  color: var(--admin-primary);
+  border-color: var(--admin-primary-soft);
+}
+
+.admin-content {
+  padding: 1rem 1.75rem 2rem;
+}
+
+.app-card {
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+}
+
+.kpi-card {
+  border: none;
+  border-radius: var(--card-radius);
+  padding: 1.25rem 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: transform 0.15s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+}
+
+.kpi-lavender { background-color: var(--kpi-lavender); }
+.kpi-sky { background-color: var(--kpi-sky); }
+.kpi-peach { background-color: var(--kpi-peach); }
+.kpi-mint { background-color: var(--kpi-mint); }
+
+.kpi-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.75);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+}
+
+.btn-primary-purple {
+  background-color: var(--admin-primary);
+  border-color: var(--admin-primary);
+  color: #fff;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.btn-primary-purple:hover {
+  background-color: var(--admin-primary-hover);
+  border-color: var(--admin-primary-hover);
+  color: #fff;
+}
+
+/* =========================================================
+   Public Portal Layout (SchulFlow-inspired)
+   ========================================================= */
+.public-navbar {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.btn-gold {
+  background-color: var(--pub-gold);
+  border-color: var(--pub-gold);
+  color: var(--pub-navy);
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.6rem 1.35rem;
+}
+
+.btn-gold:hover {
+  background-color: var(--pub-gold-hover);
+  border-color: var(--pub-gold-hover);
+  color: var(--pub-navy);
+}
+
+.btn-navy {
+  background-color: var(--pub-navy);
+  border-color: var(--pub-navy);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.6rem 1.35rem;
+}
+
+.btn-navy:hover {
+  background-color: #1E293B;
+  color: #fff;
+}
+
+.public-hero {
+  background: radial-gradient(circle at top right, #FEF3C7 0%, #FFFDF5 45%, #FFFFFF 100%);
+}
+
+.public-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #FEF3C7;
+  color: #92400E;
+  font-weight: 600;
+  font-size: 0.82rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+}
+
+.feature-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #FEF3C7;
+  color: #B45309;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.public-footer {
+  background-color: var(--pub-navy);
+  color: #CBD5E1;
+}

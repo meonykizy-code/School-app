@@ -1,0 +1,123 @@
+{% extends "layouts/public_base.html" %}
+
+{% block title %}SchulFlow — Online School Admissions{% endblock %}
+
+{% block public_content %}
+<section class="public-hero py-5 py-lg-6">
+  <div class="container py-lg-4">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6">
+        <span class="public-badge-pill mb-3">
+          <i class="bi bi-stars"></i> Smarter Schools &bull; Better Tomorrow
+        </span>
+        <h1 class="display-4 fw-bold text-dark lh-sm mb-3">
+          Complete School <span style="color: #EAB308;">Admissions</span> Portal
+        </h1>
+        <p class="lead text-secondary mb-4">
+          Streamline student applications, document uploads, real-time review workflows,
+          and one-click enrollment — all in one modern platform.
+        </p>
+
+        <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+          <a href="{% url 'admission_app:apply' %}" class="btn btn-gold btn-lg">
+            Start Application <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+          <a href="{% url 'core:dashboard' %}" class="btn btn-outline-dark btn-lg rounded-pill px-4">
+            <i class="bi bi-speedometer2 me-1"></i> Open Admin Dashboard
+          </a>
+        </div>
+
+        <div class="d-flex flex-wrap gap-4 small fw-medium text-secondary">
+          <span><i class="bi bi-check-circle-fill text-warning me-1"></i> 3-Step Online Form</span>
+          <span><i class="bi bi-check-circle-fill text-warning me-1"></i> Instant Status Tracking</span>
+          <span><i class="bi bi-check-circle-fill text-warning me-1"></i> Printable Admission Slip</span>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="app-card p-4 border-0 shadow-lg" style="background: #FFFFFF;">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <div>
+              <div class="fw-bold text-dark">Admissions Overview</div>
+              <small class="text-muted">Live HTMX &amp; Bootstrap 5 Preview</small>
+            </div>
+            <div id="home-htmx-badge">
+              <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-3 py-2">
+                Unit 1 Ready
+              </span>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-6">
+              <div class="kpi-card kpi-lavender">
+                <div>
+                  <small class="text-muted d-block">Total Applicants</small>
+                  <span class="fs-4 fw-bold">1,248</span>
+                </div>
+                <span class="kpi-icon text-primary"><i class="bi bi-people-fill"></i></span>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="kpi-card kpi-mint">
+                <div>
+                  <small class="text-muted d-block">Approved</small>
+                  <span class="fs-4 fw-bold">860</span>
+                </div>
+                <span class="kpi-icon text-success"><i class="bi bi-patch-check-fill"></i></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-4 bg-light d-flex align-items-center justify-content-between">
+            <div class="small text-secondary">
+              Test global HTMX top-bar loader &amp; toast notification:
+            </div>
+            <button type="button"
+                    class="btn btn-navy btn-sm"
+                    hx-get="{% url 'core:toast_ping' %}"
+                    hx-target="#home-htmx-badge"
+                    hx-swap="innerHTML">
+              Test HTMX
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="py-5 bg-white">
+  <div class="container py-3">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="app-card p-4 h-100">
+          <div class="feature-icon-box mb-3"><i class="bi bi-ui-radios"></i></div>
+          <h5 class="fw-bold">Multi-Step Form</h5>
+          <p class="text-secondary small mb-0">
+            Guided student info, guardian details, and document upload with real-time HTMX validation.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="app-card p-4 h-100">
+          <div class="feature-icon-box mb-3"><i class="bi bi-layout-sidebar-inset-reverse"></i></div>
+          <h5 class="fw-bold">Offcanvas Review Drawer</h5>
+          <p class="text-secondary small mb-0">
+            Inspect applicant files, add review notes, and approve or reject without leaving the table.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="app-card p-4 h-100">
+          <div class="feature-icon-box mb-3"><i class="bi bi-printer"></i></div>
+          <h5 class="fw-bold">Enrollment &amp; Print Slip</h5>
+          <p class="text-secondary small mb-0">
+            Convert approved applicants into enrolled students and generate printable admission letters.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends "layouts/admin_base.html" %}
+
+{% block title %}Dashboard — Schoooli Admissions{% endblock %}
+
+{% block admin_content %}
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+  <div>
+    <h2 class="fw-bold mb-1">Welcome.</h2>
+    <p class="text-muted mb-0">Navigate the future of school admissions with Schoooli.</p>
+  </div>
+  <div class="d-flex align-items-center gap-2">
+    <span id="htmx-status-pill"></span>
+    <button type="button"
+            class="btn btn-outline-secondary rounded-3 bg-white"
+            hx-get="{% url 'core:toast_ping' %}"
+            hx-target="#htmx-status-pill"
+            hx-swap="innerHTML">
+      <i class="bi bi-lightning-charge me-1"></i> Test HTMX Toast
+    </button>
+    <a href="{% url 'admission_app:apply' %}" class="btn btn-primary-purple px-3 py-2">
+      <i class="bi bi-plus-lg me-1"></i> New Application
+    </a>
+  </div>
+</div>
+
+<!-- Pastel KPI Cards (Schoooli-inspired) -->
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3">
+    <div class="kpi-card kpi-lavender">
+      <div>
+        <div class="text-muted small fw-medium mb-1">Total Applications</div>
+        <div class="fs-3 fw-bold">0</div>
+      </div>
+      <span class="kpi-icon" style="color: var(--admin-primary);"><i class="bi bi-mortarboard-fill"></i></span>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="kpi-card kpi-sky">
+      <div>
+        <div class="text-muted small fw-medium mb-1">Pending Review</div>
+        <div class="fs-3 fw-bold">0</div>
+      </div>
+      <span class="kpi-icon text-primary"><i class="bi bi-hourglass-split"></i></span>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="kpi-card kpi-mint">
+      <div>
+        <div class="text-muted small fw-medium mb-1">Approved</div>
+        <div class="fs-3 fw-bold">0</div>
+      </div>
+      <span class="kpi-icon text-success"><i class="bi bi-check-circle-fill"></i></span>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="kpi-card kpi-peach">
+      <div>
+        <div class="text-muted small fw-medium mb-1">Rejected</div>
+        <div class="fs-3 fw-bold">0</div>
+      </div>
+      <span class="kpi-icon text-warning"><i class="bi bi-x-circle-fill"></i></span>
+    </div>
+  </div>
+</div>
+
+<!-- Main Workspace Card -->
+<div class="app-card p-4">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <div>
+      <h5 class="fw-bold mb-0">Unit 1 Base Layout Ready</h5>
+      <small class="text-muted">Next up: Unit 2 (Admission Data Models &amp; Admin) and Unit 4 (Live HTMX Table).</small>
+    </div>
+    <a href="{% url 'admission_app:manage' %}" class="btn btn-sm btn-primary-purple px-3">
+      Go to Admissions
+    </a>
+  </div>
+  <div class="p-4 rounded-4 text-center" style="background-color: var(--admin-bg); border: 1px dashed #CBD5E1;">
+    <i class="bi bi-table fs-2 text-muted d-block mb-2"></i>
+    <p class="text-muted mb-0 small">
+      Live applicant records, debounced search, status/grade filters, and skeleton loaders will render here in Unit 4.
+    </p>
+  </div>
+</div>
+{% endblock %}
